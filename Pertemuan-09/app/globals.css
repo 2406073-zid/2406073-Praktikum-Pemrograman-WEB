@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 80 12% 94%;
+    --foreground: 158 28% 12%;
+
+    --card: 80 14% 96%;
+    --card-foreground: 158 28% 12%;
+
+    --popover: 42 38% 98%;
+    --popover-foreground: 158 28% 12%;
+
+    --primary: 158 30% 20%;
+    --primary-foreground: 80 12% 94%;
+
+    --secondary: 80 10% 88%;
+    --secondary-foreground: 158 28% 15%;
+
+    --muted: 80 8% 89%;
+    --muted-foreground: 158 10% 28%;
+
+    --accent: 38 86% 55%;
+    --accent-foreground: 158 30% 12%;
+
+    --destructive: 5 64% 44%;
+    --destructive-foreground: 42 38% 96%;
+
+    --border: 80 8% 82%;
+    --input: 80 8% 82%;
+    --ring: 158 30% 25%;
+
+    --radius: 4px;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "ss01" on;
+  }
+
+  ::selection {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .pause-on-hover:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-marquee-vertical {
+    animation: none !important;
+    transform: none !important;
+  }
+}
